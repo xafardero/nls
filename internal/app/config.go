@@ -17,17 +17,13 @@ type Config struct {
 
 	// Timeout is the maximum duration for the scan operation
 	Timeout time.Duration
-
-	// ShowProgress determines whether to display a progress spinner
-	ShowProgress bool
 }
 
 // DefaultConfig returns a Config with sensible default values.
 // CIDR must be set by the caller before calling Validate.
 func DefaultConfig() *Config {
 	return &Config{
-		Timeout:      5 * time.Minute,
-		ShowProgress: true,
+		Timeout: 5 * time.Minute,
 	}
 }
 

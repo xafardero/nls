@@ -15,10 +15,6 @@ func TestDefaultConfig(t *testing.T) {
 	if cfg.Timeout != 5*time.Minute {
 		t.Errorf("Timeout = %v; want %v", cfg.Timeout, 5*time.Minute)
 	}
-
-	if !cfg.ShowProgress {
-		t.Error("ShowProgress should be true by default")
-	}
 }
 
 func TestConfig_Validate(t *testing.T) {
@@ -30,54 +26,48 @@ func TestConfig_Validate(t *testing.T) {
 		{
 			name: "valid config",
 			config: &Config{
-				CIDR:         "192.168.1.0/24",
-				Timeout:      5 * time.Minute,
-				ShowProgress: true,
+				CIDR:    "192.168.1.0/24",
+				Timeout: 5 * time.Minute,
 			},
 			wantErr: false,
 		},
 		{
 			name: "empty CIDR",
 			config: &Config{
-				CIDR:         "",
-				Timeout:      5 * time.Minute,
-				ShowProgress: true,
+				CIDR:    "",
+				Timeout: 5 * time.Minute,
 			},
 			wantErr: true,
 		},
 		{
 			name: "invalid CIDR",
 			config: &Config{
-				CIDR:         "invalid",
-				Timeout:      5 * time.Minute,
-				ShowProgress: true,
+				CIDR:    "invalid",
+				Timeout: 5 * time.Minute,
 			},
 			wantErr: true,
 		},
 		{
 			name: "zero timeout",
 			config: &Config{
-				CIDR:         "192.168.1.0/24",
-				Timeout:      0,
-				ShowProgress: true,
+				CIDR:    "192.168.1.0/24",
+				Timeout: 0,
 			},
 			wantErr: true,
 		},
 		{
 			name: "negative timeout",
 			config: &Config{
-				CIDR:         "192.168.1.0/24",
-				Timeout:      -1 * time.Second,
-				ShowProgress: true,
+				CIDR:    "192.168.1.0/24",
+				Timeout: -1 * time.Second,
 			},
 			wantErr: true,
 		},
 		{
 			name: "valid different CIDR",
 			config: &Config{
-				CIDR:         "10.0.0.0/8",
-				Timeout:      1 * time.Minute,
-				ShowProgress: false,
+				CIDR:    "10.0.0.0/8",
+				Timeout: 1 * time.Minute,
 			},
 			wantErr: false,
 		},
