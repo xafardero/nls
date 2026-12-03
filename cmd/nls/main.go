@@ -35,7 +35,9 @@ func parseArgs(arguments []string) (showVersion bool, cidr string, err error) {
 func run() error {
 	showVersion, cidr, err := parseArgs(os.Args[1:])
 	if errors.Is(err, flag.ErrHelp) {
-		fmt.Fprintln(os.Stdout, "Usage: nls [--version|-v] <CIDR>")
+		if _, err := fmt.Fprintln(os.Stdout, "Usage: nls [--version|-v] <CIDR>"); err != nil {
+			return err
+		}
 		return nil
 	}
 	if err != nil {
